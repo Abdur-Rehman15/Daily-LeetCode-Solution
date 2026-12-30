@@ -1,0 +1,16 @@
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string, int> unique;
+        for (string x : arr) unique[x]++;
+        int count = 0;
+        for (string x : arr) {
+            if (unique[x] == 1) {
+                count++;
+                if (count == k) 
+                    return x;
+            }
+        }
+        return "";
+    }
+};
